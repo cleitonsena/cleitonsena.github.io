@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar Land Selection for Solar Developers | Lumen Land (concept)</title>
+<meta name="description" content="Portfolio concept page with a fictional brand and example data. Rank every parcel landowners offer by risk, before you sign the lease.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --dark:#29332e;--green:#3e7a1f;--grey:#6d7471;--body:#5e6359;--light:#969b98;--tabnum:#aeb5b0;
+  --lime:#8ede3d;--onlime:#08090a;--ondark:#c9cdc6;--amber:#9a6b10;--amberdot:#b7791f;--red:#8b1e1e;
+  --s1:#f5f3ef;--sg:#f2f8ea;--s2:#fafaf8;--chipg:#dcebd0;--chipr:#f2d6d0;--chipa:#f3e3c3;--line:#e3e1da;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--dark);background:#fff;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:1280px;margin:0 auto}
+.px{padding-left:80px;padding-right:80px}
+.concept{background:var(--s1);color:var(--grey);font-size:12px;text-align:center;padding:6px 12px;border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .in{display:flex;align-items:center;justify-content:space-between;height:56px;max-width:1280px;margin:0 auto;padding:0 80px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:500;font-size:17px;text-decoration:none}
+.logo i{width:18px;height:18px;border-radius:4px;background:var(--dark)}
+.btn{display:inline-block;background:var(--lime);color:var(--onlime);font-weight:500;font-size:15px;padding:10px 16px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:filter .15s}
+.btn:hover{filter:brightness(.95)}
+.btn.sm{padding:8px 14px}
+.btn.lg{font-size:17px;padding:15px 28px}
+.btn.out{background:var(--s1);border:1px solid rgba(41,51,46,.12)}
+.tlink{font-weight:500;text-underline-offset:4px;font-size:15px}
+.label{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--green);font-weight:500}
+.h2{font-size:44px;line-height:1.1;font-weight:600;letter-spacing:-.02em;margin-top:14px}
+.intro{font-size:18px;color:var(--body);margin-top:18px}
+section{padding:96px 0}
+.c{text-align:center}.c .intro{max-width:640px;margin-left:auto;margin-right:auto}
+
+/* hero */
+.hero{padding:76px 0 0}
+.crumb{font-size:13px;text-transform:uppercase;color:var(--grey)}.crumb a{color:var(--green);text-underline-offset:3px}
+h1{font-size:15px;text-transform:uppercase;color:var(--green);font-weight:400;margin:14px 0 18px;letter-spacing:.01em}
+.hero h2{font-size:56px;line-height:1.08;font-weight:600;letter-spacing:-.025em}
+.hero .hsub{font-size:18px;color:var(--grey);margin:28px auto 0;max-width:660px}
+.ctas{display:flex;gap:22px;justify-content:center;align-items:center;margin-top:28px}
+.note{font-size:14px;color:var(--grey);margin-top:22px}
+.stage{position:relative;margin:72px auto 0;max-width:1120px;border-radius:8px;overflow:hidden;padding:40px 80px;background:linear-gradient(180deg,#4f93d6 0%,#84b7e6 30%,#c4dcef 46%,#cfdcc8 52%)}
+.stage .land{position:absolute;left:-30%;right:-30%;top:48%;height:120%;transform-origin:50% 0;transform:perspective(500px) rotateX(58deg)}
+.stage .land canvas{width:100%;height:100%;display:block}
+.stage .win{position:relative;z-index:1}
+
+/* window */
+.win{background:#f7f6f2;border:1px solid rgba(41,51,46,.12);border-radius:14px;box-shadow:0 30px 70px rgba(20,30,25,.28);overflow:hidden;text-align:left;font-size:11px}
+.wt{display:flex;justify-content:space-between;align-items:center;padding:14px 18px 10px}
+.wt b{font-size:12px;font-weight:600}.wt small{display:block;color:var(--light);font-size:9px}
+.pills{display:flex;gap:4px;align-items:center;font-size:10px;color:var(--grey)}
+.pills span{padding:4px 10px;border-radius:999px}
+.pills .on{background:#fff;color:var(--dark);font-weight:500;box-shadow:0 0 0 1px var(--line)}
+.pills .globe{background:#ebe9e3}
+.wb{display:grid;grid-template-columns:1.72fr 1fr;gap:10px;padding:0 10px 10px}
+.wb.single{grid-template-columns:1fr}
+.col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.map{position:relative;border-radius:8px;overflow:hidden;height:310px;background:#4b5a3a}
+.map canvas{position:absolute;inset:0;width:100%;height:100%}
+.map .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,20,15,.55) 0%,rgba(15,20,15,0) 40%)}
+.map .ttl{position:absolute;left:16px;top:12px;color:#fff;font-size:17px;line-height:1.05;font-weight:400}
+.map .back{position:absolute;left:16px;top:54px;color:#e9ece7;font-size:8px;display:flex;gap:6px;align-items:center}
+.map .back i{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.25);display:inline-block}
+.steps{position:absolute;left:14px;top:76px;display:flex;gap:2px;background:rgba(20,25,22,.55);border-radius:999px;padding:3px 6px}
+.steps span{font-size:6.5px;color:#cfd4cf;padding:2px 7px;text-transform:uppercase;line-height:1.25}
+.steps span em{display:block;font-style:normal;color:#9aa19c;text-transform:none}
+.steps span.on{color:#fff}
+.tiles{position:absolute;right:10px;top:10px;display:flex;gap:6px}
+.tile{background:rgba(25,30,27,.72);color:#e8ece7;border-radius:6px;padding:7px 10px 6px;font-size:7.5px;min-width:88px}
+.tile .d{display:inline-flex;width:13px;height:13px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.tile b{font-family:var(--mono);font-size:14px;font-weight:400;margin-right:4px}
+.tile .r{display:block;margin-top:5px}
+.t-ok .d{background:var(--lime)}.t-ok b{color:#a7e46a}
+.t-am .d{background:#e3a33a}.t-am b{color:#f0bf62}
+.t-bad .d{background:#d9463b}.t-bad b{color:#f08a80}
+.pin{position:absolute;transform:translate(-50%,-50%);font-family:var(--mono);font-size:7.5px;padding:1px 5px;border-radius:999px;border:1px solid;white-space:nowrap}
+.pin.ok{background:#e9f6da;border-color:#4f9a24;color:#2f6a12}
+.pin.am{background:#fbeccd;border-color:#c48a1f;color:#7d5307}
+.pin.bad{background:#f8dcd7;border-color:#b03a2e;color:#8b1e1e}
+.legend{position:absolute;right:10px;bottom:8px;background:rgba(25,30,27,.72);color:#e8ece7;border-radius:6px;padding:4px 9px;font-size:7px;display:flex;gap:10px}
+.legend i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px}
+.zoom{position:absolute;left:14px;bottom:30px;display:flex;flex-direction:column;gap:2px}
+.zoom span{width:20px;height:20px;background:rgba(25,30,27,.6);color:#fff;border-radius:4px;font-size:10px;display:flex;align-items:center;justify-content:center}
+.attr{position:absolute;left:12px;bottom:6px;color:rgba(255,255,255,.55);font-size:6px}
+.card{background:#fff;border-radius:8px;padding:12px 14px}
+.lh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.lh .ic{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:9px}
+.lh b{font-size:11px;font-weight:600}.lh small{display:block;color:var(--light);font-size:8.5px}
+.lh .seg{font-size:8.5px;padding:3px 9px;border-radius:999px;color:var(--grey)}
+.lh .seg.on{background:#efede8;color:var(--dark)}
+.lh .x{margin-left:auto;font-size:8px;padding:3px 8px;border-radius:999px;box-shadow:0 0 0 1px var(--line);color:var(--grey)}
+table.t{width:100%;border-collapse:collapse}
+table.t th{font-weight:400;color:var(--light);font-size:8px;text-align:left;padding:6px 8px}
+table.t td{padding:7px 8px;border-top:1px solid #eeece6;font-size:9.5px;vertical-align:middle}
+table.t td small{display:block;color:var(--light);font-size:7.5px}
+table.t tr.sel{outline:1px solid var(--dark);outline-offset:-1px;border-radius:6px}
+table.t tr.sel td:first-child{border-radius:6px 0 0 6px}table.t tr.sel td:last-child{border-radius:0 6px 6px 0}
+.sh{display:inline-block;width:11px;height:13px;border-radius:2px;vertical-align:middle;margin-right:8px;transform:skew(-8deg)}
+.sh.ok{background:#b5db8f;border:1px solid #4f9a24}.sh.am{background:#f3d79c;border:1px solid #c48a1f}.sh.bad{background:#f0bcb4;border:1px solid #b03a2e}
+.num{font-family:var(--mono)}
+.chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:8.5px;white-space:nowrap;border:1px solid}
+.c-ok{background:#eef7e4;color:#3e7a1f;border-color:#8ec46a}.c-am{background:#fdf3df;color:var(--amber);border-color:#e0b25e}.c-bad{background:#fbe7e3;color:var(--red);border-color:#e0958b}
+.amb{color:var(--amber)}
+/* side panel */
+.side{background:#fff;border-radius:8px;padding:14px 14px 12px;font-size:9px}
+.side .ey{font-size:7.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);display:flex;justify-content:space-between}
+.side .ey span{display:flex;gap:4px}.side .ey i{width:14px;height:14px;border-radius:50%;background:#efede8;display:inline-block}
+.side h5{font-size:13px;font-weight:500;margin-top:10px}
+.side .sub{color:var(--light);font-size:7.5px}
+.sc{display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px}
+.sc .v{font-family:Inter;font-size:24px;font-weight:400;color:#3e7a1f;letter-spacing:-.01em}.sc .v small{font-size:8px;color:var(--light)}
+.sc .st{text-align:right;font-size:8.5px;font-weight:500}.sc .st small{display:block;font-weight:400;color:var(--light);font-size:7px}
+.rbar{position:relative;display:flex;gap:3px;margin:16px 0 3px}
+.rbar span{height:4px;border-radius:2px}
+.rbar .k{position:absolute;top:-5px;height:13px;border:1.5px solid var(--dark);border-radius:7px;background:rgba(255,255,255,.6)}
+.rsc{display:flex;justify-content:space-between;font-family:var(--mono);font-size:6.5px;color:var(--light)}
+.why{font-size:9px;font-weight:600;margin-top:10px;line-height:1.35}
+.whys{color:var(--light);font-size:7.5px;margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.two div{background:var(--s1);border-radius:6px;padding:7px;font-size:7.5px;color:var(--body);min-height:66px;display:flex;flex-direction:column}
+.two div small{color:var(--light);font-size:6.5px;margin-bottom:3px}
+.two div em{font-style:normal;margin-top:auto;padding-top:6px;color:var(--grey);font-size:7px}
+.kv{margin-top:8px}.kv small{color:var(--light);font-size:7px;display:block;margin-bottom:3px}
+.ck div{display:grid;grid-template-columns:58px 1fr auto;gap:6px;padding:5px 0;border-top:1px solid #eeece6;font-size:7.5px}
+.ck div span:nth-child(2){color:var(--body)}
+.ck small{display:block;color:var(--light);font-size:6.5px}
+.ok{color:#3e7a1f}
+.todo{background:var(--s1);border-radius:6px;padding:9px;margin-top:6px;font-size:7.5px;color:var(--body)}
+.todo b{display:block;color:var(--dark);font-size:9px;margin-bottom:3px}
+.todo .bs{display:flex;gap:5px;margin-top:7px}.todo .bs span{background:#fff;border:1px solid #d6d4cc;border-radius:999px;padding:3px 9px;font-size:7px;color:var(--dark)}
+
+/* problem */
+.probs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:56px;text-align:left}
+.probs>div{padding:40px 28px 40px 24px}
+.probs>div:first-child{padding-left:0}
+.probs>div+div{border-left:1px solid var(--line)}
+.probs h3{font-size:18px;font-weight:500;line-height:1.3;margin:36px 0 10px}
+.probs p{color:var(--grey);font-size:15px}
+
+/* how */
+.how{display:grid;grid-template-columns:330px 1fr;gap:40px;margin-top:40px;align-items:start;text-align:left}
+.acc{border-top:none}
+.acc .item{border-bottom:1px solid var(--line)}
+.acc .hd{all:unset;box-sizing:border-box;display:flex;gap:16px;align-items:center;width:100%;padding:20px;cursor:pointer;font-size:16px;color:var(--grey);font-weight:500}
+.acc .hd .n{font-family:var(--mono);font-size:12px;color:var(--tabnum);font-weight:400}
+.acc .hd .chev{margin-left:auto;font-size:14px;color:var(--grey)}
+.acc .beta{font-size:11px;font-weight:500;padding:2px 9px;border-radius:999px;border:1px solid #c9c6bc;color:var(--grey)}
+.acc .bd{display:none;padding:0 20px 24px;color:var(--grey);font-size:14px}
+.acc .item.on{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--s1)}
+.acc .item.on .hd{background:var(--dark);color:#fff;font-weight:600}
+.acc .item.on .hd .n{color:#aeb5b0}.acc .item.on .hd .chev{color:#fff;transform:rotate(90deg)}
+.acc .item.on .bd{display:block;padding-top:24px}
+.acc .hd:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+.acc .mwin{display:none}
+.views .v{display:none}.views .v.on{display:block}
+
+.views .pills .globe,.views .pills span:nth-child(3),.views .pills span:nth-child(4){display:none}
+.views table.t td small{display:none}.views .lh .seg:not(.on){display:none}
+/* compare */
+.cmpH{max-width:820px}
+table.cmp{width:100%;border-collapse:collapse;margin-top:40px;font-size:15px}
+table.cmp th,table.cmp td{padding:22px 20px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+table.cmp thead th{font-size:16px;font-weight:500;border-top:1px solid var(--line)}
+table.cmp thead th:first-child{font-size:13px;color:var(--light);font-weight:400}
+table.cmp tbody th{font-weight:500;width:21.5%}
+table.cmp td{color:var(--grey)}
+table.cmp td:nth-child(2),table.cmp thead th:nth-child(2){border-left:1px solid var(--line)}
+table.cmp .g{background:var(--sg);color:var(--dark)}
+.foot{margin-top:40px;color:var(--grey);font-size:15px;text-align:center}
+
+/* score */
+.score{margin-top:56px;border:1px solid #dcd9d1;border-radius:8px;overflow:hidden;text-align:left}
+.sbar{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line)}
+.sbar button{all:unset;box-sizing:border-box;text-align:center;padding:15px 8px;font-size:15px;color:var(--grey);cursor:pointer;border-left:1px solid var(--line)}
+.sbar button:first-child{border-left:none}
+.sbar button .n{font-family:var(--mono);font-size:11px;color:var(--tabnum);margin-right:8px}
+.sbar button[aria-selected=true]{background:var(--dark);color:#fff}
+.sbar button:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+.sp{display:none;grid-template-columns:400px 1fr;min-height:600px}
+.sp.on{display:grid}
+.sp .txt{background:var(--s2);padding:48px 40px;border-right:1px solid var(--line)}
+.sp .ey{font-size:13px;text-transform:uppercase;letter-spacing:.03em;color:var(--grey)}
+.sp h3{font-size:20px;font-weight:500;line-height:1.35;margin:18px 0 12px}
+.sp p{color:var(--grey);font-size:15px}
+.sp .next{display:inline-block;margin-top:22px;color:var(--green);font-weight:500;font-size:14px;text-decoration:none;cursor:pointer;background:none;border:none}
+.art{position:relative;background-color:#f7f6f2;background-image:radial-gradient(#cfccc3 1px,transparent 1px);background-size:20px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;gap:0}
+.art .ill{position:absolute;left:24px;bottom:18px;font-family:var(--mono);font-size:10px;color:var(--light);letter-spacing:.06em}
+.ex{display:flex;gap:16px}
+.exc{background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px 16px 12px;width:330px;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.exc .top{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.pillA{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--chipa);color:var(--amber)}
+.pillG{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--chipg);color:#3e7a1f}
+.exc .big{white-space:nowrap;font-size:32px;font-weight:500;margin-top:10px;letter-spacing:-.01em}.exc .big small{font-size:13px;color:var(--light);font-weight:400}
+.exc .big.a{color:var(--amberdot)}.exc .big.g{color:#3e7a1f}
+.exc .bar{position:relative;display:flex;gap:3px;margin:14px 0 6px}
+.exc .bar span{height:4px;border-radius:2px}
+.exc .bar .k{position:absolute;top:-6px;height:14px;border:1.5px solid var(--dark);border-radius:8px;background:rgba(255,255,255,.5)}
+.exc .scl{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--light)}
+.exc p{font-size:13px;margin-top:10px;color:var(--dark)}
+.exc>small{display:block;font-size:11px;color:var(--light);margin-top:12px}
+.conn{width:346px;height:72px;border:1px solid #a9a69d;border-top:none;margin:0 auto;position:relative}
+.conn:after{content:"";position:absolute;left:50%;bottom:-36px;height:36px;border-left:1px solid #a9a69d}
+.pillN{margin-top:36px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:13px}
+.pillN:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--lime);margin-right:8px;vertical-align:middle}
+.rl{background:#fff;border:1px solid var(--line);border-radius:6px;width:440px;font-size:13px}
+.rl div{display:flex;justify-content:space-between;padding:11px 16px;border-top:1px solid #eeece6}
+.rl div:first-child{border-top:none;font-weight:500}
+.plus{color:#3e7a1f;font-family:var(--mono)}.minus{color:var(--red);font-family:var(--mono)}
+.sfoot{margin-top:56px;color:var(--light);font-size:12px;text-align:center}
+
+/* ways */
+.ways{display:grid;grid-template-columns:1fr 46px 1fr 64px 1fr;margin-top:56px;text-align:left;align-items:stretch}
+.wl{display:grid;grid-template-columns:1fr 1fr;font-size:13px;margin-bottom:24px;text-align:left}
+.wl span:last-child{justify-self:end}
+.wc{border-radius:8px;display:flex;flex-direction:column}
+.wc .tp{padding:28px 28px 26px}
+.wc .bt{padding:26px 28px 28px;border-top:1px solid #ece9e2;flex:1}
+.w1{border:1.5px solid var(--dark);background:#fff}
+.w2{background:var(--s1);border:1px solid var(--line)}
+.w3{background:#faf9f6;border:1px dashed #c9c6bc}
+.rec{display:inline-block;background:var(--dark);color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;margin-bottom:12px}
+.wh{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:500}
+.wh i{width:28px;height:28px;border-radius:50%;background:var(--lime);display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:14px}
+.wd{color:var(--grey);font-size:14px;margin-top:14px;min-height:64px}
+.wbig{font-size:36px;font-weight:600;letter-spacing:-.02em;margin-top:18px}
+.wsm{font-size:13px;color:var(--grey)}
+.wc .btn{display:block;text-align:center;margin-top:20px}
+.wc ul{list-style:none;margin-top:12px}
+.wc li{position:relative;padding-left:24px;color:var(--grey);font-size:14px;margin-top:12px}
+.wc li:before{content:"✓";position:absolute;left:0;color:#5fa52a}
+.wc .bt b{font-size:13px;font-weight:500}
+.or{align-self:center;justify-self:center;width:30px;height:24px;border:1px solid #c9c6bc;border-radius:999px;font-size:11px;color:var(--grey);display:flex;align-items:center;justify-content:center;background:#fff}
+.arr{align-self:center;justify-self:center;color:var(--grey);font-size:20px}
+
+/* faq */
+.faq{display:grid;grid-template-columns:360px 680px;gap:80px;text-align:left}
+.faq .intro{max-width:340px}
+.faq .tl{display:inline-block;margin-top:22px;color:var(--green);font-weight:500;text-underline-offset:3px;font-size:15px}
+details{background:var(--s1);border-radius:8px;margin-bottom:8px}
+summary{list-style:none;cursor:pointer;padding:20px 24px;font-size:18px;font-weight:500;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-weight:300;font-size:22px;line-height:1}
+details[open] summary:after{content:"−"}
+details p{padding:0 24px 20px;color:var(--grey);font-size:15px;margin-top:-6px}
+
+/* final */
+.final{background:var(--dark);border-radius:8px;padding:96px 48px;text-align:center;color:#fff}
+.final h2{font-size:56px;line-height:1.05;font-weight:600;letter-spacing:-.025em}
+.final p{color:var(--ondark);font-size:17px;margin-top:22px}
+.final .ctas{margin-top:26px}.final .tlink{color:#fff}
+.final small{display:block;color:#9aa19b;font-size:13px;margin-top:22px}
+footer{padding:56px 0 40px;margin-top:24px;border-top:1px solid var(--line);color:var(--grey);font-size:13px}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:1100px){.faq{grid-template-columns:1fr;gap:32px}.ways{grid-template-columns:1fr;gap:16px}.or,.arr{display:none}.wl{display:none}}
+@media (max-width:900px){
+  .px{padding-left:20px;padding-right:20px}header .in{padding:0 20px}
+  .hero h2{font-size:36px}.h2{font-size:30px;line-height:1.12}.final h2{font-size:36px}
+  .stage{padding:16px;margin-top:48px}.wb{grid-template-columns:1fr}.tiles,.steps,.legend{display:none}.map{height:220px}
+  .probs{grid-template-columns:1fr;border-bottom:none}.probs>div{padding:28px 0;border-left:none!important;border-bottom:1px solid var(--line)}.probs h3{margin-top:14px}
+  .how{grid-template-columns:1fr}.views{display:none}.acc .item.on .mwin{display:block;margin-top:18px}
+  .cmpH{text-align:center;margin:0 auto}
+  table.cmp{font-size:13px}table.cmp th,table.cmp td{padding:12px 8px}
+  .sbar{grid-template-columns:1fr;}.sbar button{border-left:none;border-top:1px solid var(--line);text-align:left;padding:12px 16px}
+  .sp.on{grid-template-columns:1fr}.sp .txt{border-right:none;border-bottom:1px solid var(--line);padding:28px 20px}
+  .art{padding:28px 12px 44px}.ex{flex-direction:column}.exc{width:100%;max-width:330px}.conn{display:none}.pillN{margin-top:16px}.rl{width:100%}
+  .faq{text-align:center}.faq .intro{margin:18px auto 0}.faq .acc2{text-align:left}
+  .final{padding:56px 20px}
+  .ctas{flex-direction:column;gap:14px}
+  header .btn{font-size:13px;padding:7px 12px}
+  .how>*{min-width:0}.acc .item.on .bd{padding:18px 12px 16px}
+  .pills{display:none}.lh .seg{display:none}table.t td small{display:none}
+  table.t th:nth-child(3),table.t td:nth-child(3),table.t th:nth-child(6),table.t td:nth-child(6){display:none}
+  table.t td,table.t th{padding:6px 5px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="concept">Portfolio concept page. Lumen Land is a fictional brand and all data is example data.</div>
+
+<header><div class="in">
+  <a class="logo" href="#"><i></i>Lumen Land</a>
+  <a class="btn sm" href="#book">Book a Strategy Call</a>
+</div></header>
+
+<main>
+<!-- HERO -->
+<section class="hero c"><div class="wrap px">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="#">Solutions</a>&nbsp;&nbsp;/&nbsp;&nbsp;Solar Site Planner</nav>
+  <h1>Solar Land Selection for Solar Developers</h1>
+  <h2>Know which parcels work best for your park. Before you sign the lease.</h2>
+  <p class="hsub">We screen every parcel landowners offer and rank it by risk, before you sign. Our team does the work.</p>
+  <div class="ctas"><a class="btn" href="#book">Book a Strategy Call</a><a class="tlink" href="#book">Contact Us</a></div>
+  <p class="note">30-minute call. No data needed to start.</p>
+</div>
+<div class="stage">
+  <div class="land"><canvas id="landCv" width="1600" height="900"></canvas></div>
+  <div class="win" data-win="hero"></div>
+</div>
+</section>
+
+<!-- PROBLEM -->
+<section class="c"><div class="wrap px">
+  <p class="label">The problem</p>
+  <h2 class="h2">Every round, you lease land<br> you cannot fully check.</h2>
+  <p class="intro">Landowners offer parcels in waves and the good ones go fast. A wrong call shows up years later, as megawatts you can't connect. Four problems developers describe.</p>
+  <div class="probs">
+    <div><p class="label">01&nbsp;&nbsp;Records</p><h3>Land use history rests on the owner's word</h3><p>Declarations cover a few years and rest on memory. You have no way to check them.</p></div>
+    <div><p class="label">02&nbsp;&nbsp;Grid</p><h3>Grid capacity is invisible at signing</h3><p>The nearest substation may be full. A grid study for every parcel costs too much.</p></div>
+    <div><p class="label">03&nbsp;&nbsp;Time</p><h3>Dozens of offers, a few weeks to decide</h3><p>Offers arrive one by one, in different formats, while the lease window closes.</p></div>
+    <div><p class="label">04&nbsp;&nbsp;Shortfall</p><h3>A weak parcel costs megawatts, or a buffer you pay for</h3><p>A weak parcel misses its capacity target. Extra hectares cover the risk, but at a cost.</p></div>
+  </div>
+</div></section>
+
+<!-- HOW -->
+<section class="c" style="padding-top:24px"><div class="wrap px">
+  <p class="label">How it works</p>
+  <h2 class="h2">From the parcels on offer to the grid.<br> In five modules.</h2>
+  <p class="intro" style="font-size:17px">Bring every offered parcel into one place, rank each by risk, estimate yield per layout, track permits through the process, and pre-screen new candidate land from satellite.</p>
+  <div class="how">
+    <div class="acc" id="acc"></div>
+    <div class="views" id="views"></div>
+  </div>
+</div></section>
+
+<!-- COMPARE -->
+<section><div class="wrap px">
+  <div class="cmpH"><p class="label">Today vs the planner</p>
+  <h2 class="h2">Same parcels. Same deadline.<br> A different basis for the decision.</h2>
+  <p class="intro" style="max-width:600px">The offer list is the same either way. What changes is what you know about each parcel when the lease is signed.</p></div>
+  <table class="cmp">
+    <thead><tr><th scope="col">What you know about a parcel</th><th scope="col">Today</th><th scope="col" class="g">With the planner</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Land use history</th><td>As the owner declares it</td><td class="g">Checked by satellite against the owner's records</td></tr>
+      <tr><th scope="row">Exclusion rules</th><td>Checked by hand, parcel by parcel</td><td class="g">Every offered parcel screened against your rules</td></tr>
+      <tr><th scope="row">Grid capacity</th><td>Asked only after the lease is signed</td><td class="g">Queried where it changes the decision</td></tr>
+      <tr><th scope="row">Ranking</th><td>Brochures, memory and a site visit to some parcels</td><td class="g">An index per parcel, with its benchmark, confidence and sources</td></tr>
+      <tr><th scope="row">The record</th><td>Spread across spreadsheets</td><td class="g">A record you can explain to landowners and investors</td></tr>
+    </tbody>
+  </table>
+  <p class="foot">It ranks parcels by risk. The lease decision stays with your team.</p>
+</div></section>
+
+<!-- SCORE -->
+<section class="c" style="padding-top:24px"><div class="wrap px">
+  <p class="label">Score</p>
+  <h2 class="h2">One index per parcel, explained.</h2>
+  <p class="intro">Open a parcel and see what raised or lowered it, so your engineers can check the reasoning before an offer goes out.</p>
+  <div class="score">
+    <div class="sbar" role="tablist" aria-label="Score explained" id="sbar"></div>
+    <div id="spanels"></div>
+  </div>
+  <p class="sfoot">Example data, not a customer result. Thresholds and points are placeholders. The index describes parcel history and constraints; it is not a yield forecast.</p>
+</div></section>
+
+<!-- WAYS -->
+<section class="c" style="padding-top:24px"><div class="wrap px">
+  <p class="label">Ways to start</p>
+  <h2 class="h2">Start light on this round's offers.<br> Scale on a licence.</h2>
+  <p class="intro" style="font-size:16px">No large data project up front. We score the parcels you already have on offer, check the grid where it matters, and agree with you what success looks like.</p>
+  <div class="ways">
+    <div class="wl" style="grid-column:1/-1"><span>1. Start with a feasibility check. Pick one.</span><span>2. Then a licence, once it has shown its value.</span></div>
+    <div class="wc w1"><div class="tp"><span class="rec">Recommended start</span><div class="wh"><i>◎</i>Satellite only</div><p class="wd">Screen every candidate parcel quickly, before anything is leased.</p><div class="wbig">~2 weeks</div><div class="wsm">No grid queries</div><a class="btn" href="#book">Book a Strategy Call</a></div>
+      <div class="bt"><b>What you get:</b><ul><li>All candidate parcels ranked, each with its reasons</li><li>Land use history checked by satellite</li><li>No-go parcels flagged: exclusion rules, missing data</li></ul></div></div>
+    <div class="or">or</div>
+    <div class="wc w2"><div class="tp"><div class="wh" style="margin-top:31px"><i>⚡</i>Satellite + grid check</div><p class="wd">For shortlisted or high-stakes parcels: new regions, large parks, storage sites.</p><div class="wbig">~6 weeks</div><div class="wsm">Grid queries on 20 to 30% of parcels</div><a class="btn out" href="#book">Book a Strategy Call</a></div>
+      <div class="bt"><b>Everything in Satellite only, and:</b><ul><li>Substation capacity and connection distance</li><li>Terrain, shading and drainage</li><li>Each parcel's grid risk and limits, with the reasons</li></ul></div></div>
+    <div class="arr">→</div>
+    <div class="wc w3"><div class="tp"><div class="wh" style="margin-top:31px"><i>↻</i>Licence</div><p class="wd">For screening every offer, every round, once the feasibility check has shown its value.</p><div class="wbig">Per year</div><div class="wsm">Per region, per year</div><a class="btn out" href="#book">Book a Strategy Call</a></div>
+      <div class="bt"><b>Each round:</b><ul><li>Every offered parcel screened in the planner</li><li>Your rules and thresholds kept up to date</li><li>Results with benchmark, confidence and sources</li></ul></div></div>
+  </div>
+  <p class="sfoot">Feasibility first, then a licence. Fees are agreed per programme.</p>
+</div></section>
+
+<!-- FAQ -->
+<section style="padding-top:24px"><div class="wrap px">
+  <div class="faq">
+    <div><p class="label">FAQ</p><h2 class="h2">Before you book the call</h2><p class="intro">Short answers before you talk to us. Anything else, ask on the call.</p><a class="tl" href="#book">Book a Strategy Call →</a></div>
+    <div class="acc2">
+      <details open><summary>What do we need to send to start?</summary><p>Nothing for the first call. The feasibility check then uses a sample of your parcels and records, and ends in a clear go or no-go.</p></details>
+      <details><summary>Do you query the grid for every parcel?</summary><p>No. Only where it changes the decision: parcels whose range crosses a band line, or large sites.</p></details>
+      <details><summary>Does it predict yield or guarantee a connection?</summary><p>No. It ranks parcels by risk and shows the reasons. Yield studies and grid offers stay with the specialists.</p></details>
+      <details><summary>Who does the work, and who decides?</summary><p>Our team runs the screening. Your team makes every lease decision.</p></details>
+      <details><summary>Who sees our landowner and parcel data?</summary><p>Only your team and ours, under a data agreement you sign before we start.</p></details>
+      <details><summary>What does it cost?</summary><p>The feasibility check has a fixed fee agreed up front. The licence is priced per region and year.</p></details>
+    </div>
+  </div>
+</div></section>
+
+<!-- FINAL -->
+<section id="book" style="padding-top:24px"><div class="wrap px">
+  <div class="final"><h2>Stop leasing land on limited data.<br> Start with the evidence.</h2>
+  <p>Begin with a feasibility check on this round's offers. Scale on a licence when it has shown its value.</p>
+  <div class="ctas"><a class="btn lg" href="#book">Book a Strategy Call</a><a class="tlink" href="#book">Contact Us</a></div>
+  <small>30 minutes. No data needed to start.</small></div>
+</div></section>
+</main>
+
+<footer><div class="wrap px in"><span>Lumen Land is a fictional brand. All names, parcels and numbers are example data.</span><span>Concept, UX, copy and build: Cleiton Sena</span></div></footer>
+
+<script>
+/* ---------- procedural aerial imagery ---------- */
+function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+const PAL=[[96,112,58],[120,128,70],[150,140,92],[171,152,104],[86,100,52],[133,121,79],[110,92,64],[160,150,96],[76,92,48],[184,170,120]];
+function patch(ctx,x,y,w,h,r,depth){
+  if(depth>0&&(w>40||h>40)&&r()<0.92){
+    if(w>h){const k=w*(0.3+r()*0.4);patch(ctx,x,y,k,h,r,depth-1);patch(ctx,x+k,y,w-k,h,r,depth-1)}
+    else{const k=h*(0.3+r()*0.4);patch(ctx,x,y,w,k,r,depth-1);patch(ctx,x,y+k,w,h-k,r,depth-1)}
+    return}
+  const c=PAL[Math.floor(r()*PAL.length)];ctx.fillStyle=`rgb(${c[0]},${c[1]},${c[2]})`;ctx.fillRect(x,y,w,h);
+  ctx.globalAlpha=.10;ctx.strokeStyle=r()<.5?'#fff':'#000';ctx.lineWidth=1;
+  const dir=r()<.5;for(let i=0;i<(dir?w:h);i+=3+r()*2){ctx.beginPath();if(dir){ctx.moveTo(x+i,y);ctx.lineTo(x+i,y+h)}else{ctx.moveTo(x,y+i);ctx.lineTo(x+w,y+i)}ctx.stroke()}
+  ctx.globalAlpha=1;ctx.strokeStyle='rgba(40,45,30,.35)';ctx.strokeRect(x,y,w,h)}
+function aerial(cv,seed,opt={}){
+  const ctx=cv.getContext('2d'),W=cv.width,H=cv.height,r=rng(seed);
+  ctx.save();ctx.translate(W/2,H/2);ctx.rotate((r()-.5)*.5);ctx.translate(-W,-H);
+  for(let gx=0;gx<W*2;gx+=160)for(let gy=0;gy<H*2;gy+=120)patch(ctx,gx,gy,160,120,r,5);
+  ctx.restore();
+  for(let i=0;i<(opt.woods??7);i++){const x=r()*W,y=r()*H,n=40+r()*60;ctx.fillStyle='rgba(38,58,30,.85)';
+    for(let j=0;j<n;j++){ctx.beginPath();ctx.arc(x+(r()-.5)*90,y+(r()-.5)*60,4+r()*9,0,7);ctx.fill()}}
+  ctx.strokeStyle='rgba(205,200,185,.75)';ctx.lineWidth=2.2;
+  for(let i=0;i<3;i++){ctx.beginPath();let x=r()*W,y=-10;ctx.moveTo(x,y);while(y<H+10){x+=(r()-.5)*60;y+=40;ctx.lineTo(x,y)}ctx.stroke()}
+  ctx.beginPath();let y=r()*H,x=-10;ctx.moveTo(x,y);while(x<W+10){y+=(r()-.5)*50;x+=50;ctx.lineTo(x,y)}ctx.stroke();
+  if(opt.village!==false){for(let k=0;k<2;k++){const vx=r()*W,vy=r()*H;for(let j=0;j<60;j++){ctx.fillStyle=r()<.5?'#a59d93':'#8b7f74';ctx.fillRect(vx+(r()-.5)*80,vy+(r()-.5)*50,4+r()*5,3+r()*4)}}}
+  const g=ctx.createRadialGradient(W/2,H/2,H/4,W/2,H/2,W*.8);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.28)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  if(opt.region){ctx.setLineDash([5,5]);ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=1.3;ctx.beginPath();const [cx,cy,rx,ry]=opt.region;
+    for(let a=0;a<=Math.PI*2+.01;a+=Math.PI/14){const k=1+(Math.sin(a*3+seed)*.12);ctx.lineTo(cx*W+Math.cos(a)*rx*W*k,cy*H+Math.sin(a)*ry*H*k)}ctx.closePath();
+    ctx.fillStyle='rgba(255,255,255,.07)';ctx.fill();ctx.stroke();ctx.setLineDash([])}
+}
+
+/* ---------- windows ---------- */
+const PARCELS=[
+ ['North Ridge 4','Hollis Estate, Example Region North','38 ha','Arable, no change in 10 years','86–94','ok','Favourable','12 km'],
+ ['Mill Lane East','Hollis Estate, Example Region North','52 ha','Arable, no change in 10 years','81–90','ok','Favourable','9 km'],
+ ['Stone Field','Carver Farms, Example Region North','31 ha','Grassland until 2022','78–87','ok','Favourable','14 km'],
+ ['Brook Meadow','Carver Farms, Example Region North','44 ha','Wetland edge 2023','63–70','am','Check needed','21 km'],
+];
+const STATUS={ok:['c-ok','● Favourable'],am:['c-am','● Check needed'],bad:['c-bad','● Advise against']};
+function mapHTML(id,title,pins,opts={}){
+  return `<div class="map"><canvas data-seed="${opts.seed||7}" data-region="${opts.region||''}" width="900" height="460"></canvas><div class="shade"></div>
+  <div class="ttl">${title}</div><div class="back"><i></i>Back&nbsp;&nbsp;Example Country › ${title.replace('<br>',' ')}</div>
+  <div class="steps"><span>Parcels<em>10 of 12 complete</em></span><span>Filter<em>2 ruled out</em></span><span class="on">Score<em>7 favourable</em></span><span>Decision<em>2 check needed</em></span><span>Plan</span></div>
+  <div class="tiles"><div class="tile t-ok"><span class="d"></span>Favourable<span class="r"><b>7</b>parcels, 312 ha</span></div><div class="tile t-am"><span class="d"></span>Check needed<span class="r"><b>2</b>parcels, 75 ha</span></div><div class="tile t-bad"><span class="d"></span>Advise against<span class="r"><b>1</b>parcel, 18 ha</span></div></div>
+  ${pins.map(p=>`<span class="pin ${p[3]}" style="left:${p[0]}%;top:${p[1]}%">${p[2]}</span>`).join('')}
+  <div class="zoom"><span>+</span><span>−</span><span>⌖</span></div>
+  <div class="legend"><span>Suitability ⌄</span><span><i style="background:#8ede3d"></i>Favourable 70+</span><span><i style="background:#e3a33a"></i>Check needed 40–69</span><span><i style="background:#d9463b"></i>Advise against, under 40</span></div>
+  <div class="attr">Illustrative imagery, example data</div></div>`}
+function tableHTML(rows,cols){
+  return `<div class="card"><div class="lh"><span class="ic">⚑</span><div><b>Parcels by suitability</b><small>${rows.length} of 10 parcels, 312 ha in Example Region North</small></div><span class="seg on">Parcels</span><span class="seg">Land use check</span><span class="seg">Landowners</span></div>
+  <table class="t"><thead><tr><th>Parcel</th><th>Area</th><th>${cols||'Last land use change'}</th><th>Index</th><th>Status</th><th>Grid</th></tr></thead><tbody>
+  ${rows.map((p,i)=>`<tr class="${i===0?'sel':''}"><td><span class="sh ${p[5]}"></span>${p[0]}<small style="margin-left:19px">${p[1]}</small></td><td>${p[2]}</td><td class="${p[5]==='am'?'amb':''}">${p[3]}</td><td class="num">${p[4]}</td><td><span class="chip ${STATUS[p[5]][0]}">${STATUS[p[5]][1]}</span></td><td class="num">${p[7]}</td></tr>`).join('')}
+  </tbody></table></div>`}
+function sideHTML(){
+  return `<div class="side"><div class="ey">Parcel overview<span><i></i><i></i></span></div>
+  <h5>North Ridge 4</h5><div class="sub">Hollis Estate, Example Region North, 38 ha</div>
+  <div class="sc"><div class="v">86–94 <small>/ 100</small></div><div class="st">Favourable<small>Remote sensing only: a range, not a measurement</small></div></div>
+  <div class="rbar"><span style="flex:40;background:#f2d6d0"></span><span style="flex:30;background:#f3e3c3"></span><span style="flex:30;background:#d5e9c3"></span><i class="k" style="left:84%;width:10%"></i></div>
+  <div class="rsc"><span>0</span><span>40</span><span>70</span><span>100</span></div>
+  <div class="why">Flat south-facing land and a substation within 12 km. Nothing here holds the index back.</div>
+  <div class="whys">Satellite, and what a grid query would add</div>
+  <div class="two"><div><small>Satellite, land use check</small>Land use matches the owner's records since 2016<em>Agrees</em></div><div><small>Grid query</small>Not requested. Substation capacity needs an operator query.<em>Request query</em></div></div>
+  <div class="kv"><small>What's at stake</small>~31 MWp of capacity, if leased</div>
+  <div class="kv ck"><small>Parcel checks</small>
+    <div><span>Parcel form</span><span>Returned: boundary, area, ownership, signed<small>Owner declaration</small></span><span class="ok">✓ Pass</span></div>
+    <div><span>Land use</span><span>Owner records, land register and satellite agree<small>Register, satellite</small></span><span class="ok">✓ Pass</span></div>
+    <div><span>Protected areas</span><span>None within 500 m<small>Public map 2026</small></span><span class="ok">✓ Pass</span></div>
+    <div><span>Slope</span><span>Under 3° across 94% of the parcel<small>Terrain model</small></span><span class="ok">✓ Pass</span></div></div>
+  <div class="kv"><small>What to do</small></div>
+  <div class="todo"><b>Commit.</b>Why: index 86 to 94 from remote sensing; the whole range sits at 70 or more, so a grid query would not change the call.<div class="bs"><span>Request grid query</span><span>Parcel sheet</span></div></div></div>`}
+function windowHTML(kind){
+  const top=`<div class="wt"><div><b>Solar Site Planner</b><small>Ground-mount PV, build 2028</small></div><div class="pills"><span class="globe">◍ EN ⌄</span><span class="on">Ground-mount</span><span>Agri-PV</span><span>Storage</span><span class="on" style="margin-left:6px">Remote sensing only</span><span>+ Grid query</span></div></div>`;
+  const pinsA=[[52,40,'88–95','ok'],[60,47,'81–90','ok'],[48,62,'86–94','ok'],[56,70,'78–87','ok'],[63,61,'63–70','am'],[44,52,'84–92','ok'],[58,82,'80–88','ok']];
+  if(kind==='hero') return top+`<div class="wb"><div class="col">${mapHTML('h','Example Region<br>North',pinsA,{seed:11,region:'.53,.6,.16,.32'})}${tableHTML(PARCELS)}</div>${sideHTML()}</div>`;
+  if(kind==='data') return top+`<div class="wb single"><div class="col">${mapHTML('d','Example Region<br>North',pinsA.slice(0,5),{seed:23,region:'.55,.55,.13,.3'})}${tableHTML(PARCELS.slice(0,4),'Form')}</div></div>`;
+  if(kind==='suit') return top+`<div class="wb"><div class="col">${mapHTML('s','Example Region<br>North',pinsA,{seed:11,region:'.53,.6,.16,.32'})}</div>${sideHTML()}</div>`;
+  if(kind==='layout') return top+`<div class="wb single"><div class="col">${mapHTML('l','Layout yield<br>Beta',[[46,48,'31 MWp','ok'],[60,56,'42 MWp','ok'],[54,72,'19 MWp','am']],{seed:37,region:'.53,.6,.14,.3'})}<div class="card"><table class="t"><thead><tr><th>Layout</th><th>Capacity</th><th>Specific yield</th><th>Likelihood of target</th></tr></thead><tbody><tr class="sel"><td>Fixed tilt, south</td><td class="num">31 MWp</td><td class="num">1,040 kWh/kWp</td><td><span class="chip c-ok">● High</span></td></tr><tr><td>Single-axis tracker</td><td class="num">27 MWp</td><td class="num">1,210 kWh/kWp</td><td><span class="chip c-ok">● High</span></td></tr><tr><td>East-west</td><td class="num">38 MWp</td><td class="num">920 kWh/kWp</td><td><span class="chip c-am">● Medium</span></td></tr></tbody></table></div></div></div>`;
+  if(kind==='permit') return top+`<div class="wb single"><div class="col">${mapHTML('p','Leased parcels<br>2026',[[50,45,'On track','ok'],[60,60,'On track','ok'],[45,66,'Behind','am']],{seed:51,region:'.53,.58,.15,.3'})}<div class="card"><table class="t"><thead><tr><th>Parcel</th><th>Stage</th><th>Weeks open</th><th>Status</th></tr></thead><tbody><tr class="sel"><td>North Ridge 4</td><td>Zoning consultation</td><td class="num">6</td><td><span class="chip c-ok">● On track</span></td></tr><tr><td>Mill Lane East</td><td>Grid application</td><td class="num">4</td><td><span class="chip c-ok">● On track</span></td></tr><tr><td>Stone Field</td><td>Environmental survey</td><td class="num amb">11</td><td><span class="chip c-am">● Behind</span></td></tr></tbody></table></div></div></div>`;
+  return top+`<div class="wb single"><div class="col">${mapHTML('x','Land scouting<br>Example Region East',[[38,40,'82–90','ok'],[52,52,'76–85','ok'],[64,44,'58–66','am'],[58,70,'22–31','bad'],[44,68,'79–88','ok']],{seed:67,region:'.52,.56,.2,.34'})}<div class="card"><table class="t"><thead><tr><th>Candidate area</th><th>Area</th><th>Source</th><th>Pre-screen</th></tr></thead><tbody><tr class="sel"><td>East Plateau</td><td>64 ha</td><td>Satellite land use, terrain</td><td><span class="chip c-ok">● Worth an offer</span></td></tr><tr><td>Old Quarry Rim</td><td>27 ha</td><td>Satellite, protected areas map</td><td><span class="chip c-bad">● Advise against</span></td></tr></tbody></table></div></div></div>`;
+}
+
+/* ---------- how it works ---------- */
+const MODS=[
+ ['01','Parcel data','Every offered parcel in one place: boundary, area, land use and the parcel form, with what is still missing.','data'],
+ ['02','Parcel suitability','Hard rules filter out parcels, satellite checks the declared land use, and each remaining parcel gets a 0 to 100 index: lease, review or avoid.','suit'],
+ ['03','Layout yield','Pick a layout per parcel. The planner estimates capacity and shows how likely each parcel is to meet its target.','layout',true],
+ ['04','Permit tracking','Every leased parcel tracked stage by stage. You see which parcels fall behind and what to do next.','permit'],
+ ['05','Land scouting','We pre-screen candidate land from satellite land use, terrain and protected area maps, before anyone visits.','scout'],
+];
+const acc=document.getElementById('acc'),views=document.getElementById('views');
+MODS.forEach((m,i)=>{
+  acc.insertAdjacentHTML('beforeend',`<div class="item${i?'':' on'}"><button class="hd" aria-expanded="${!i}" aria-controls="v${i}"><span class="n">${m[0]}</span>${m[1]}${m[4]?'<span class="beta">Beta</span>':''}<span class="chev">›</span></button><div class="bd">${m[2]}<div class="mwin"><div class="win">${windowHTML(m[3])}</div></div></div></div>`);
+  views.insertAdjacentHTML('beforeend',`<div class="v${i?'':' on'}" id="v${i}"><div class="win">${windowHTML(m[3])}</div></div>`);
+});
+acc.querySelectorAll('.hd').forEach((b,i)=>b.addEventListener('click',()=>{
+  acc.querySelectorAll('.item').forEach((it,j)=>{it.classList.toggle('on',i===j);it.querySelector('.hd').setAttribute('aria-expanded',i===j)});
+  views.querySelectorAll('.v').forEach((v,j)=>v.classList.toggle('on',i===j));
+  paintMaps();
+}));
+document.querySelector('[data-win=hero]').innerHTML=windowHTML('hero');
+
+/* ---------- score ---------- */
+function bar(l,w,big){return `<div class="bar"><span style="flex:40;background:#f2d6d0"></span><span style="flex:30;background:#f3e3c3"></span><span style="flex:30;background:#d5e9c3"></span><i class="k" style="left:${l}%;width:${w}%"></i></div><div class="scl"><span>0</span><span>40</span><span>70</span><span>100</span></div>`}
+const exA=(range,note,sub)=>`<div class="exc"><div class="top">Example parcel A<span class="pillA">Check needed</span></div><div class="big a">${range} <small>/ 100</small></div>${bar(63,7)}<p>${note}</p><small>${sub}</small></div>`;
+const exB=`<div class="exc"><div class="top">Example parcel B<span class="pillG">Favourable</span></div><div class="big g">91–100 <small>/ 100</small></div>${bar(91,9)}<p>The whole range sits at 70 or more.</p><small>Remote sensing only: a range, not a measurement</small></div>`;
+const SC=[
+ ['A range, not a point','From satellite and records alone, the index is a range','A grid query narrows it to one number. When the range crosses a band line, as 63 to 70 crosses 70, the grid query decides the call.',
+  `<div class="ex">${exA('63–70','The range crosses 70.','Remote sensing only: a range, not a measurement')}${exB}</div><div class="conn"></div><div class="pillN">A grid query narrows a range to one number</div>`],
+ ['The reason','Every point the index gains or loses is listed','Your engineers see what raised or lowered the index and can disagree with any line before an offer goes out.',
+  `<div class="rl"><div><span>Example parcel A</span><span class="num">63–70</span></div><div><span>Flat, south-facing</span><span class="plus">+18</span></div><div><span>Land use stable since 2016</span><span class="plus">+12</span></div><div><span>Substation 21 km away</span><span class="minus">−14</span></div><div><span>Wetland edge on 8% of the parcel</span><span class="minus">−9</span></div></div>`],
+ ['Parcel checks','Hard rules run before any score','A parcel that fails a rule is ruled out, with the rule and the source shown, so nobody wastes time on it.',
+  `<div class="rl"><div><span>Example parcel C</span><span class="pillA" style="background:#f2d6d0;color:#8b1e1e">Excluded</span></div><div><span>Protected area within 500 m</span><span class="minus">Fail</span></div><div><span>Slope under 5°</span><span class="plus">Pass</span></div><div><span>Land use matches records</span><span class="plus">Pass</span></div></div>`],
+ ['Grid query','Query the grid only where it changes the call','Parcel A crosses the line, so it gets a grid query. Parcel B sits above it either way, so it does not.',
+  `<div class="ex">${exA('63–70','Grid query requested.','Result moves it to 67: Check needed')}${exB}</div>`],
+ ['What to do','Each parcel ends with one action','Commit, query or drop, with the reason in one line. The lease decision stays with your team.',
+  `<div class="rl"><div><span>Parcel</span><span>Action</span></div><div><span>North Ridge 4</span><span class="plus">Commit</span></div><div><span>Brook Meadow</span><span style="color:#9a6b10">Query grid</span></div><div><span>Old Quarry Rim</span><span class="minus">Drop</span></div></div>`],
+];
+const sbar=document.getElementById('sbar'),sp=document.getElementById('spanels');
+SC.forEach((s,i)=>{
+  sbar.insertAdjacentHTML('beforeend',`<button role="tab" aria-selected="${!i}" aria-controls="sp${i}" id="sb${i}"><span class="n">0${i+1}</span>${s[0]}</button>`);
+  const nxt=i<4?`<button class="next" data-go="${i+1}">Next: ${SC[i+1][0]} →</button>`:`<a class="next" href="#book">Book a Strategy Call →</a>`;
+  sp.insertAdjacentHTML('beforeend',`<div class="sp${i?'':' on'}" role="tabpanel" id="sp${i}" aria-labelledby="sb${i}"><div class="txt"><div class="ey">0${i+1}&nbsp;&nbsp;${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p>${nxt}</div><div class="art">${s[3]}<span class="ill">ILLUSTRATIVE PARCEL, EXAMPLE DATA</span></div></div>`);
+});
+function goScore(i){sbar.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',i===j));sp.querySelectorAll('.sp').forEach((p,j)=>p.classList.toggle('on',i===j))}
+sbar.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>goScore(i)));
+sp.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>goScore(+b.dataset.go)));
+
+/* ---------- paint ---------- */
+function paintMaps(){document.querySelectorAll('.map canvas').forEach(cv=>{if(cv.dataset.done||!cv.offsetParent)return;cv.dataset.done=1;
+  const reg=cv.dataset.region?cv.dataset.region.split(',').map(Number):null;aerial(cv,+cv.dataset.seed,{region:reg})})}
+paintMaps();
+aerial(document.getElementById('landCv'),5,{woods:14,village:false});
+window.addEventListener('resize',paintMaps);
+</script>
+</body>
+</html>
