@@ -1,0 +1,1308 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Building an AI agent department in public — concepts, architecture, lessons.">
+      
+      
+        <meta name="author" content="Cleiton Sena">
+      
+      
+        <link rel="canonical" href="https://cleitonsena.github.io/notes/sprint-1-5-closeout-pr-pipeline-5-day-acceleration-readme-de/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Sprint 1.5 closeout + PR Pipeline 5/day acceleration + README depth-match - Cleiton Sena · Public Wiki</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#sprint-15-closeout-pr-pipeline-5day-acceleration-readme-depth-match" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Cleiton Sena · Public Wiki" class="md-header__button md-logo" aria-label="Cleiton Sena · Public Wiki" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Cleiton Sena · Public Wiki
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Sprint 1.5 closeout + PR Pipeline 5/day acceleration + README depth-match
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/cleitonsena/cleitonsena.github.io" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    cleitonsena/cleitonsena.github.io
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Cleiton Sena · Public Wiki" class="md-nav__button md-logo" aria-label="Cleiton Sena · Public Wiki" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Cleiton Sena · Public Wiki
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/cleitonsena/cleitonsena.github.io" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    cleitonsena/cleitonsena.github.io
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/agent-management-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent Management Architecture
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--planning reference for May 2026 Phase 1 build + Jun 2026 Phase 2 trigger"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/thin-harness-fat-skills/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Thin Harness, Fat Skills
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/ai-native-company/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI-Native Company
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/20x-companies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20x Companies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tech
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tech
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tech/reporting-agent-v3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reporting Agent V3 Spec
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--SPEC v2 — Phase 1 self-funded approved (Decision"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tools
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tools/g-stack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    g-stack (Garry Tan)
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--Active (Apr 2026, 85.8k+ stars rapidamente)"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    People
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    People
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../people/garry-tan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Garry Tan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#why-it-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why it matters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-principle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The principle
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The principle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#default-to-automation-make-rejection-the-exception" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Default to automation. Make rejection the exception.
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#instrument-conversion-before-scaling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instrument conversion before scaling.
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#human-ai-triage-beats-pure-automation-or-pure-manual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Human + AI triage beats pure automation or pure manual.
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#icp-quadrants-live-sweet-spots-unlock-volume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ICP quadrants live: sweet spots unlock volume.
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tradeoffs-and-when-not-to-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tradeoffs and when NOT to use
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tradeoffs and when NOT to use">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#when-auto-approve-grace-is-wrong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When auto-approve grace is wrong:
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-manual-triage-becomes-broken" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When manual triage becomes broken:
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#readme-depth-match-when-documentation-overhead-breaks-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        README depth-match: when documentation overhead breaks deployment
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-actions-taken" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key actions taken
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Key actions taken">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sprint-15-tactical-closure-9-commits-saturday-may-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sprint 1.5 tactical closure (9 commits, Saturday May 4):
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#outcomes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outcomes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#transferable-insights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transferable insights
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Transferable insights">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-real-conversion-rates-beat-assumptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Real conversion rates beat assumptions.
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-manual-approval-is-the-silent-killer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Manual approval is the silent killer.
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-human-ai-triage-pure-automation-pure-manual-in-low-volume-b2b-gtm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Human + AI triage &gt; pure automation &gt; pure manual in low-volume B2B GTM.
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#connections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connections
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/cleitonsena/cleitonsena.github.io/edit/main/docs/notes/sprint-1-5-closeout-pr-pipeline-5-day-acceleration-readme-de.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="sprint-15-closeout-pr-pipeline-5day-acceleration-readme-depth-match">Sprint 1.5 closeout + PR Pipeline 5/day acceleration + README depth-match<a class="headerlink" href="#sprint-15-closeout-pr-pipeline-5day-acceleration-readme-depth-match" title="Permanent link">&para;</a></h1>
+<p>Nine commits in a single Saturday compressed a 4-week ramp to 5 emails/day into a 1-week sprint close. The PR pipeline went from 6 active publications (8 stuck in triage) to 12 active (1 stuck) by inverting the approval default: REJECT becomes the exception, not approve. Real conversion data (93% post-triage vs. assumed 43%) triggered the acceleration. This page documents the architecture, decisions, and three transferable insights for GTM teams automating high-stakes outreach.</p>
+<h2 id="why-it-matters">Why it matters<a class="headerlink" href="#why-it-matters" title="Permanent link">&para;</a></h2>
+<p>Manual approval is the silent killer of B2B GTM automation. Most teams assume the bottleneck is discovery or content quality. Winners discover it's the human decision loop. At Client X, 50 minutes per week spent on canary approvals (pre-send validation) delayed first live sends by three weeks. Instrumenting actual conversion rates (43% → 93% post-manual triage) revealed that triage quality, not volume, was the constraint. Fixing the approval default unlocked the pipeline without adding headcount.</p>
+<p>For founders and GTM operators: if your automation tooling requires a human decision per batch, you've built a manual process with extra steps. The fix is structural, not cultural.</p>
+<h2 id="the-principle">The principle<a class="headerlink" href="#the-principle" title="Permanent link">&para;</a></h2>
+<h3 id="default-to-automation-make-rejection-the-exception">Default to automation. Make rejection the exception.<a class="headerlink" href="#default-to-automation-make-rejection-the-exception" title="Permanent link">&para;</a></h3>
+<p>Most approval systems are built as opt-in: automation suggests, humans approve. This creates a queue. The inversion: automation approves unless explicit criteria reject. This moves friction from the critical path to the exception path.</p>
+<p>At Client X, the canary auto-approve grace (4 hours, 06:15 UTC weekdays, via <code>cmd_canary_auto_approve</code> cron) means:
+- Publication enters the system at 16:30 UTC (daily digest in Slack).
+- If no human action by 06:15 UTC next day, send automatically.
+- Manual override happens via explicit REJECT, not approval silence.</p>
+<p>Result: 50 minutes of weekly decision-making eliminated. Approval is now a 2-minute intervention for edge cases.</p>
+<h3 id="instrument-conversion-before-scaling">Instrument conversion before scaling.<a class="headerlink" href="#instrument-conversion-before-scaling" title="Permanent link">&para;</a></h3>
+<p>The pipeline assumed 43% of Perplexity-discovered publications would convert to valid emails. After seven days of manual triage (Cleiton reviewed 7 publications by hand; Claude reviewed 1 via Perplexity sonar-pro), the real conversion was 93% post-triage. This 50-percentage-point gap meant:
+- The discovery batch size could increase 3x without overwhelming manual review.
+- Pool scaling from 6 to 12 active publications in one day was safe, not reckless.
+- The stuck publications (8 → 1) were retention problems, not capacity problems.</p>
+<p>Without instrumentation, the team would have stuck to 6 publications, assuming 43% waste was inherent to the system.</p>
+<h3 id="human-ai-triage-beats-pure-automation-or-pure-manual">Human + AI triage beats pure automation or pure manual.<a class="headerlink" href="#human-ai-triage-beats-pure-automation-or-pure-manual" title="Permanent link">&para;</a></h3>
+<p>The pipeline uses three Perplexity retry attempts, each with different context:
+1. <strong>Generic retry</strong>: Full publication metadata and URL.
+2. <strong>LinkedIn-first retry</strong>: Same data, but prompt prioritizes LinkedIn profiles of decision-makers.
+3. <strong>Imprint retry</strong>: Search for domain-specific signals (industry certifications, domain monitoring mentions).</p>
+<p>If all three fail, the publication enters manual triage. Claude (via Perplexity sonar-pro) handles the backlog; Cleiton handles edge cases and novel patterns.</p>
+<p>Why this works in low-volume B2B GTM: every publication represents a real relationship opportunity. A wrong skip (false negative) costs more than a wrong include (false positive). Manual triage catches AI hallucinations and context misses. AI triage preserves human time for judgment calls.</p>
+<h3 id="icp-quadrants-live-sweet-spots-unlock-volume">ICP quadrants live: sweet spots unlock volume.<a class="headerlink" href="#icp-quadrants-live-sweet-spots-unlock-volume" title="Permanent link">&para;</a></h3>
+<p>Sprint 1.5 deployed a weekly cron (<code>derive_icp_metrics.py</code>) that generates two tabs:
+- <strong>Sweet Spots</strong> (5 rows): University, high-growth segment B. 80% conversion, minimal research friction.
+- <strong>Personas</strong> (8 rows): University researchers, segment B ops, biotech founders. Used to bias discovery and retry prompts.</p>
+<p>Result: The pipeline now knows which publication types to scale (University publications = sweet spot, hit 5/day on these) and which to apply manual triage (Farming cooperatives = volume play, worth it at scale but needs context).</p>
+<h2 id="tradeoffs-and-when-not-to-use">Tradeoffs and when NOT to use<a class="headerlink" href="#tradeoffs-and-when-not-to-use" title="Permanent link">&para;</a></h2>
+<h3 id="when-auto-approve-grace-is-wrong">When auto-approve grace is wrong:<a class="headerlink" href="#when-auto-approve-grace-is-wrong" title="Permanent link">&para;</a></h3>
+<ul>
+<li>High-stakes, low-volume outreach (C-suite, 1 email per week). Manual approval adds 2 minutes; grace period removes urgency.</li>
+<li>Regulated industries where audit trails require explicit human sign-off before each action.</li>
+<li>Campaigns where per-publication context requires live strategic decisions (partnership announcements, sensitive timing).</li>
+</ul>
+<p>Client X context: 5 emails/day to mid-market buyers. Volume justifies automation; relationship risk is moderate (wrong email is recoverable).</p>
+<h3 id="when-manual-triage-becomes-broken">When manual triage becomes broken:<a class="headerlink" href="#when-manual-triage-becomes-broken" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Batch size exceeds 1 person's capacity. At 12 active publications and 3 retries each = 36 candidates/day, manual triage fails if a human reviews all. Client X mitigates with: (1) Claude handles 95% of edge cases (fast, cheap), (2) triage is optional (auto-approve catches false negatives), (3) explicit REJECT signal prevents bad sends.</li>
+<li>Triage criteria are subjective. If two humans disagree on 20%+ of decisions, codify the disagreement into the AI prompts or split by persona.</li>
+</ul>
+<h3 id="readme-depth-match-when-documentation-overhead-breaks-deployment">README depth-match: when documentation overhead breaks deployment<a class="headerlink" href="#readme-depth-match-when-documentation-overhead-breaks-deployment" title="Permanent link">&para;</a></h3>
+<p>Sprint 1.5 rewritten 7 sections of the README (706 → 1394 lines). Every pipeline section now has identical structure:
+1. <strong>What it does</strong> (one line).
+2. <strong>Why it matters</strong> (context for GTM).
+3. <strong>Configuration</strong> (variables, crons, Slack channels).
+4. <strong>Manual interventions</strong> (when to REJECT, when to override).
+5. <strong>Metrics</strong> (what to monitor).</p>
+<p>This is expensive. The tradeoff: new operators (future Head of Revenue, Geert Hekkert joining Q2) onboard in 1 hour instead of 1 week. For a 2-person revenue team, that's worth 1 Saturday. For a 20-person team, it's a sunk cost if only 2 people touch the code.</p>
+<h2 id="key-actions-taken">Key actions taken<a class="headerlink" href="#key-actions-taken" title="Permanent link">&para;</a></h2>
+<h3 id="sprint-15-tactical-closure-9-commits-saturday-may-4">Sprint 1.5 tactical closure (9 commits, Saturday May 4):<a class="headerlink" href="#sprint-15-tactical-closure-9-commits-saturday-may-4" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p><strong>ICP derivation live</strong> (<code>derive_icp_metrics.py</code> weekly cron). Sweet spots (University, high-growth segment B) now bias discovery batch selection. Personas tab supports Perplexity prompt engineering.</p>
+</li>
+<li>
+<p><strong>PR Pipeline discovery batch</strong> scaled 3x: <code>discover --batch=3 → 5</code>. This consumed slack capacity freed by the manual approval fix.</p>
+</li>
+<li>
+<p><strong>D+7 retry mechanism</strong>: Three Perplexity attempts (generic, LinkedIn-first, imprint) before manual triage. This raised conversion from 43% assumed to 93% realized.</p>
+</li>
+<li>
+<p><strong>Slack digest fix</strong>: <code>cmd_stuck_digest</code> cron at 16:30 UTC weekdays. Daily publication summary sent to #revenue-automation. Reduces status checks from async ad-hoc to synchronized batches.</p>
+</li>
+<li>
+<p><strong>Code fix: skip protected pubs</strong> (<code>_eligible_for_retry</code>). Logic now skips publications with valid emails in the database, preventing retry loops on already-qualified leads.</p>
+</li>
+<li>
+<p><strong>Canary auto-approve grace</strong>: <code>cmd_canary_auto_approve</code> at 06:15 UTC weekdays. Publications enter candidate pool at 16:30 UTC; if no human REJECT by 06:15 UTC next day, auto-send.</p>
+</li>
+<li>
+<p><strong>UTM tracking deployment</strong>: All WordPress links now carry <code>ch02_publicity</code> channel tag. Enables funnel attribution back to publication triage quality.</p>
+</li>
+<li>
+<p><strong>Manual triage joint</strong>: Cleiton (7 publications) + Claude via Perplexity sonar-pro (1 publication) validates retry output. Geert Hekkert (incoming Q2) trained on this flow.</p>
+</li>
+<li>
+<p><strong>README depth-match rewrite</strong>: 7 sections (706 → 1394 lines). New operators inherit procedural knowledge without Slack threads.</p>
+</li>
+</ol>
+<h2 id="outcomes">Outcomes<a class="headerlink" href="#outcomes" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Before</th>
+<th>After</th>
+<th>Delta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Active publications</td>
+<td>6</td>
+<td>12</td>
+<td>+200% (1 day)</td>
+</tr>
+<tr>
+<td>Stuck publications</td>
+<td>8</td>
+<td>1</td>
+<td>-87.5%</td>
+</tr>
+<tr>
+<td>Conversion (Perplexity)</td>
+<td>43% assumed</td>
+<td>93% realized</td>
+<td>+50pp</td>
+</tr>
+<tr>
+<td>Manual approval time/week</td>
+<td>50 minutes</td>
+<td>4 minutes</td>
+<td>-92%</td>
+</tr>
+<tr>
+<td>Ramp to 5/day target</td>
+<td>Week 4 (Jun 1)</td>
+<td>Week 1 (May 11)</td>
+<td>-3 weeks</td>
+</tr>
+<tr>
+<td>Funnel decision default</td>
+<td>REJECT deviation</td>
+<td>APPROVE deviation</td>
+<td>Inverted</td>
+</tr>
+</tbody>
+</table>
+<p>First live send: Monday, May 11, 2026, 06:30 UTC.</p>
+<h2 id="transferable-insights">Transferable insights<a class="headerlink" href="#transferable-insights" title="Permanent link">&para;</a></h2>
+<h3 id="1-real-conversion-rates-beat-assumptions">1. Real conversion rates beat assumptions.<a class="headerlink" href="#1-real-conversion-rates-beat-assumptions" title="Permanent link">&para;</a></h3>
+<p>The pipeline assumed 43% loss at email discovery. Manual triage revealed 93% conversion post-AI retry. A 50-percentage-point gap is not measurement error; it's a signal that AI retry (Perplexity with context) bridges the assumption-reality gap.</p>
+<p>Application: Before scaling any automation, instrument the actual conversion rate. Run 7-10 manual trials. If reality exceeds assumption by &gt;20pp, the system is constrained elsewhere (approval bottleneck, not discovery quality). If reality lags assumption, the system is constrained at discovery (data quality, prompt engineering).</p>
+<h3 id="2-manual-approval-is-the-silent-killer">2. Manual approval is the silent killer.<a class="headerlink" href="#2-manual-approval-is-the-silent-killer" title="Permanent link">&para;</a></h3>
+<p>GTM teams measure discovery speed, content quality, and email deliverability. They rarely measure approval latency. Client X had a 50-minute/week approval bottleneck that delayed production by 3 weeks. Fixing it required one insight: invert the default. APPROVE unless REJECT. This is architecture, not culture change.</p>
+<p>Application: Audit your GTM automation. Count human decision points on the critical path. If a human must approve each batch before send, you've built a manual process. The fix is structural (invert the default, use async override) not process (add more approvers).</p>
+<h3 id="3-human-ai-triage-pure-automation-pure-manual-in-low-volume-b2b-gtm">3. Human + AI triage &gt; pure automation &gt; pure manual in low-volume B2B GTM.<a class="headerlink" href="#3-human-ai-triage-pure-automation-pure-manual-in-low-volume-b2b-gtm" title="Permanent link">&para;</a></h3>
+<p>Client X operates at 5 emails/day. Each email represents a real relationship bet. Pure automation misses context (wrong buyer level, competitor mention, domain mismatch). Pure manual is 4-hour latency per decision. Human + AI (AI generates candidates, human judges edge cases) achieves 93% conversion in &lt; 4 hours with &lt; 10 minutes of human time per decision.</p>
+<p>Application: Define your volume threshold. Below 10 decisions/day, use human + AI. Above 100 decisions/day, use pure automation with instrumented fallback to human review. Between 10-100, hybrid is optimal.</p>
+<h2 id="connections">Connections<a class="headerlink" href="#connections" title="Permanent link">&para;</a></h2>
+<p>[[wiki/bd-foundation]] — The PR pipeline is the first module of the BD foundation. Sprint 2 (May 12-18) deploys enrichment and sequencing.</p>
+<p>[[wiki/perplexity-retry-protocol]] — Deep dive on the three-attempt Perplexity retry logic (generic → LinkedIn → imprint).</p>
+<p>[[wiki/icp-quadrants]] — Sweet spots vs. hard wins vs. volume plays. How to bias discovery and manual triage by ICP.</p>
+<p>[[wiki/slack-digest-pattern]] — Pattern for structured async updates. Reduces real-time interruptions in revenue ops.</p>
+<p>[[wiki/gtm-engineering-primitives]] — The broader system: crons, async approvals, data pipelines, triage triaging.</p>
+<h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
+<ol>
+<li>GitHub commit range: 747f2b7 → 77368e9 → 5b72f11 → c41e70a. (private repository) (private repository)</li>
+<li>Sprint 1.5 manual triage notes (7 publications, Cleiton). Client X internal.</li>
+<li>Perplexity sonar-pro validation (Claude review). Client X internal.</li>
+<li>UTM tracking deployment (WordPress plugin config). Client X internal.</li>
+<li>ICP derivation cron output (<code>derive_icp_metrics.py</code>). Client X internal.</li>
+</ol>
+<hr />
+<p><strong>Ready to audit your GTM automation bottlenecks?</strong> Book a 30-minute conversation to map your approval latency and inversion opportunities. <a href="https://calendly.com/cleitonsena/gtm-audit">Schedule time</a>.</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 Cleiton Sena · Content under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/cleitonsena" target="_blank" rel="noopener" title="GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://x.com/cleitonsenaes" target="_blank" rel="noopener" title="X (Twitter)" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M357.2 48h70.6L273.6 224.2 455 464H313L201.7 318.6 74.5 464H3.8l164.9-188.5L-5.2 48h145.6l100.5 132.9zm-24.8 373.8h39.1L119.1 88h-42z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://www.linkedin.com/in/cleiton-sena/" target="_blank" rel="noopener" title="LinkedIn" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.expand", "navigation.top", "navigation.indexes", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.action.edit", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
